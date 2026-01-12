@@ -1,0 +1,169 @@
+/* ================================
+   Fonts
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+@font-face {
+  font-family: 'Mosca Laroke';
+  src: url('/fonts/Mosca-Laroke.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ================================
+   Tailwind Base
+================================ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  background: black;
+  color: white;
+  height: 100%;
+}
+
+
+@layer base {
+  :root {
+    /* LIGHT TRANSPARENT BASE */
+    --background: 0 0% 100%;
+    --foreground: 30 15% 10%;
+
+    --primary: 43 70% 50%;
+    --secondary: 43 40% 85%;
+    --muted: 30 10% 90%;
+    --accent: 0 85% 30%;
+
+    --border: 43 30% 80%;
+    --ring: 43 70% 50%;
+
+    --gold: 43 70% 50%;
+
+    --font-display: 'Mosca Laroke', serif;
+    --font-body: 'Cormorant Garamond', serif;
+  }
+
+  body {
+    background: transparent;
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+}
+
+/* ================================
+   Eye + Iris Video
+================================ */
+
+@layer components {
+  .eye-wrapper {
+    position: relative;
+    width: 340px;
+    margin: auto;
+  }
+
+  .eye-image {
+    width: 100%;
+    display: block;
+  }
+
+  .iris-mask {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90px;
+    height: 90px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow:
+      0 0 20px rgba(212, 175, 55, 0.6);
+    background: transparent;
+  }
+
+  .iris-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .iris-mask::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid hsl(var(--gold));
+    pointer-events: none;
+  }
+}
+
+/* ================================
+   Utilities
+================================ */
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .subtitle {
+    font-family: var(--font-body);
+    letter-spacing: 0.35em;
+    font-size: 0.8rem;
+    opacity: 0.75;
+  }
+}
+
+/* ================================
+   About Heading
+================================ */
+
+.about-heading {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.25em;
+  text-align: center;
+  color: #d4af37;
+  margin-bottom: 1.5rem;
+  position: relative;
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+}
+
+.about-heading::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  margin: 12px auto 0;
+}
+
+/* ================================
+   Three.js Hover Polish
+================================ */
+
+.model-viewer canvas {
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+a:hover .model-viewer canvas {
+  filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.5));
+  transform: scale(1.03);
+}
